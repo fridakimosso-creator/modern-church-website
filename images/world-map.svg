@@ -1,0 +1,215 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 600"
+     fill="none">
+
+    <defs>
+        <linearGradient id="goldGradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#E5C36F"/>
+            <stop offset="50%" stop-color="#C49A36"/>
+            <stop offset="100%" stop-color="#A77B24"/>
+        </linearGradient>
+
+        <linearGradient id="continentFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#D6AD50" stop-opacity="0.13"/>
+            <stop offset="100%" stop-color="#D6AD50" stop-opacity="0.035"/>
+        </linearGradient>
+    </defs>
+
+
+        
+<!-- =====================================
+     1. REALISTIC LATITUDE AND LONGITUDE GRID
+     Curved geographical projection
+====================================== -->
+
+<g fill="none"
+   stroke="#C49A36"
+   stroke-width="1.25"
+   opacity="0.38"
+   stroke-linecap="round">
+
+    <!-- LATITUDE LINES -->
+    <path d="M65 105 Q600 245 1135 105"/>
+
+    <path d="M30 185 Q600 285 1170 185"/>
+
+    <path d="M10 245 Q600 295 1190 245"/>
+
+    <path d="M5 300 Q600 300 1195 300"/>
+
+    <path d="M10 355 Q600 305 1190 355"/>
+
+    <path d="M30 415 Q600 315 1170 415"/>
+
+    <path d="M65 495 Q600 355 1135 495"/>
+
+
+    <!-- LONGITUDE LINES -->
+
+    <!-- Western longitude -->
+    <path d="M150 10
+             C320 180 320 420 150 590"/>
+
+    <path d="M270 5
+             C405 175 405 425 270 595"/>
+
+    <path d="M390 2
+             C475 180 475 420 390 598"/>
+
+    <path d="M480 0
+             C535 180 535 420 480 600"/>
+
+
+    <!-- Central longitude -->
+    <path d="M600 0
+             C600 180 600 420 600 600"/>
+
+
+    <!-- Eastern longitude -->
+    <path d="M720 0
+             C665 180 665 420 720 600"/>
+
+    <path d="M810 2
+             C725 180 725 420 810 598"/>
+
+    <path d="M930 5
+             C795 175 795 425 930 595"/>
+
+    <path d="M1050 10
+             C880 180 880 420 1050 590"/>
+
+</g>
+
+
+<!-- =====================================
+     EQUATOR EMPHASIS
+====================================== -->
+
+<path d="M5 300 Q600 300 1195 300"
+      fill="none"
+      stroke="#C49A36"
+      stroke-width="2"
+      opacity="0.65"/>
+
+    <!-- =====================================
+         2. INTERNATIONAL CONNECTION ARCS
+    ====================================== -->
+
+    <g stroke="#C49A36"
+       stroke-width="1.8"
+       stroke-dasharray="5 9"
+       stroke-linecap="round"
+       opacity="0.55">
+
+        <path d="M170 160 Q370 20 570 145"/>
+        <path d="M570 145 Q790 30 980 170"/>
+        <path d="M570 145 Q650 245 590 340"/>
+        <path d="M570 145 Q330 220 285 430"/>
+        <path d="M570 145 Q850 190 950 390"/>
+
+    </g>
+
+    <!-- CONNECTION POINTS -->
+    <g fill="#C49A36" opacity="0.85">
+        <circle cx="170" cy="160" r="4"/>
+        <circle cx="570" cy="145" r="4"/>
+        <circle cx="980" cy="170" r="4"/>
+        <circle cx="590" cy="340" r="4"/>
+        <circle cx="285" cy="430" r="4"/>
+        <circle cx="950" cy="390" r="4"/>
+    </g>
+
+    <!-- =====================================
+         3. CONTINENT OUTLINES
+    ====================================== -->
+
+    <g fill="url(#continentFill)"
+       stroke="url(#goldGradient)"
+       stroke-width="2.5"
+       stroke-linecap="round"
+       stroke-linejoin="round"
+       opacity="0.95">
+
+        <!-- NORTH AMERICA -->
+        <path d="M105 135
+                 L145 105 L205 95 L250 115
+                 L280 150 L260 185 L225 195
+                 L210 230 L175 235 L155 210
+                 L120 205 L95 175 Z"/>
+
+        <path d="M225 235
+                 L255 250 L270 285 L255 315
+                 L245 350 L225 330 L215 290 Z"/>
+
+        <!-- SOUTH AMERICA -->
+        <path d="M270 365
+                 L305 375 L325 410 L315 455
+                 L300 500 L280 530 L265 490
+                 L250 445 L255 400 Z"/>
+
+        <!-- EUROPE -->
+        <path d="M510 125
+                 L555 105 L595 115 L620 140
+                 L605 165 L570 170 L545 155
+                 L515 160 Z"/>
+
+        <!-- AFRICA -->
+        <path d="M540 195
+                 L590 185 L635 210 L645 255
+                 L625 310 L605 370 L575 405
+                 L555 370 L540 325 L515 275
+                 L520 225 Z"/>
+
+        <!-- ASIA -->
+        <path d="M620 125
+                 L675 95 L755 90 L825 105
+                 L890 95 L955 120 L1005 150
+                 L1045 185 L1015 215 L965 220
+                 L925 205 L885 230 L845 215
+                 L810 240 L765 215 L730 190
+                 L680 190 L650 165 Z"/>
+
+        <!-- INDIA -->
+        <path d="M735 220
+                 L770 235 L785 275 L765 315
+                 L750 285 L735 255 Z"/>
+
+        <!-- SOUTHEAST ASIA -->
+        <path d="M825 255
+                 L865 260 L890 285 L870 305
+                 L840 290 Z"/>
+
+        <!-- JAPAN -->
+        <path d="M1005 220
+                 L1020 235 L1015 260 L1000 250 Z"/>
+
+        <!-- AUSTRALIA -->
+        <path d="M900 355
+                 L950 340 L1005 355 L1030 390
+                 L1010 425 L970 440 L930 425
+                 L900 395 Z"/>
+
+        <!-- GREENLAND -->
+        <path d="M330 55
+                 L375 35 L410 55 L400 95
+                 L365 110 L335 90 Z"/>
+
+    </g>
+
+    <!-- =====================================
+         4. SMALL DECORATIVE MAP DETAILS
+    ====================================== -->
+
+    <g fill="#C49A36" opacity="0.95">
+
+        <circle cx="460" cy="180" r="2.5"/>
+        <circle cx="680" cy="250" r="2"/>
+        <circle cx="710" cy="340" r="2"/>
+        <circle cx="850" cy="325" r="2.5"/>
+        <circle cx="1080" cy="300" r="2"/>
+        <circle cx="400" cy="300" r="2"/>
+
+    </g>
+
+</svg>
