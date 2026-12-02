@@ -12,6 +12,190 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- GIVING BUTTONS: additional styles that complement the existing ZONA theme -->
+    <style>
+        .nav-give-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 18px;
+            margin-left: 6px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #E6A12A, #F4C66C);
+            color: #173F3C !important;
+            font-size: 13px;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 8px 22px rgba(230, 161, 42, .22);
+            transition: transform .25s ease, box-shadow .25s ease;
+            white-space: nowrap;
+        }
+        .nav-give-button:hover,
+        .nav-give-button:focus-visible {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(230, 161, 42, .32);
+        }
+        .hero-button-giving {
+            background: #E6A12A;
+            color: #173F3C !important;
+            border: 1px solid #E6A12A;
+        }
+        .hero-button-giving:hover {
+            background: #F4C66C;
+            border-color: #F4C66C;
+        }
+        .giving-invitation-section {
+            padding: 76px 0;
+            background: linear-gradient(180deg, #F5FAF9 0%, #FFFFFF 100%);
+        }
+        .giving-invitation-card {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 42px;
+            overflow: hidden;
+            padding: clamp(28px, 5vw, 58px);
+            border-radius: 26px;
+            color: #FFFFFF;
+            background:
+                radial-gradient(circle at 88% 15%, rgba(39,170,162,.30), transparent 32%),
+                linear-gradient(125deg, #063F3D 0%, #075957 58%, #087F7C 100%);
+            box-shadow: 0 22px 55px rgba(6, 63, 61, .16);
+        }
+        .giving-invitation-content {
+            position: relative;
+            z-index: 1;
+            max-width: 760px;
+        }
+        .giving-invitation-kicker {
+            display: inline-block;
+            margin-bottom: 14px;
+            color: #F4C66C;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .16em;
+        }
+        .giving-invitation-content h2 {
+            max-width: 680px;
+            margin: 0 0 14px;
+            color: #FFFFFF;
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: clamp(27px, 4vw, 42px);
+            line-height: 1.15;
+        }
+        .giving-invitation-content p {
+            max-width: 650px;
+            margin: 0 0 18px;
+            color: rgba(255,255,255,.82);
+            line-height: 1.8;
+        }
+        .giving-scripture {
+            display: block;
+            margin-bottom: 25px;
+            color: #F4C66C;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .09em;
+        }
+        .giving-invitation-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+        .giving-main-button,
+        .giving-secondary-button {
+            min-height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+            padding: 13px 19px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: transform .2s ease, background .2s ease, border-color .2s ease;
+        }
+        .giving-main-button {
+            color: #173F3C;
+            background: #F4C66C;
+            border: 1px solid #F4C66C;
+        }
+        .giving-main-button:hover {
+            background: #FFFFFF;
+            border-color: #FFFFFF;
+            transform: translateY(-2px);
+        }
+        .giving-secondary-button {
+            color: #FFFFFF;
+            border: 1px solid rgba(255,255,255,.45);
+            background: rgba(255,255,255,.07);
+        }
+        .giving-secondary-button:hover {
+            background: rgba(255,255,255,.16);
+            transform: translateY(-2px);
+        }
+        .giving-invitation-mark {
+            position: relative;
+            z-index: 1;
+            flex: 0 0 175px;
+            width: 175px;
+            height: 175px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(244,198,108,.55);
+            border-radius: 50%;
+            color: #F4C66C;
+            transform: rotate(-8deg);
+        }
+        .giving-invitation-mark span {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 29px;
+            font-weight: 800;
+            line-height: 1;
+        }
+        .giving-invitation-mark strong {
+            margin: 4px 0;
+            color: #FFFFFF;
+            font-size: 10px;
+            letter-spacing: .24em;
+        }
+        .giving-invitation-mark small {
+            margin-top: 9px;
+            color: rgba(255,255,255,.72);
+            font-size: 8px;
+            letter-spacing: .08em;
+        }
+        .footer-giving-link {
+            color: #F4C66C !important;
+            font-weight: 800;
+        }
+        .giving-main-button:focus-visible,
+        .giving-secondary-button:focus-visible,
+        .footer-giving-link:focus-visible {
+            outline: 3px solid #F4C66C;
+            outline-offset: 4px;
+        }
+        @media (max-width: 900px) {
+            .giving-invitation-card { gap: 24px; }
+            .giving-invitation-mark { flex-basis: 135px; width: 135px; height: 135px; }
+            .giving-invitation-mark span { font-size: 23px; }
+        }
+        @media (max-width: 640px) {
+            .nav-give-button { margin: 10px 0; }
+            .giving-invitation-section { padding: 48px 0; }
+            .giving-invitation-card { padding: 28px 22px; }
+            .giving-invitation-mark { display: none; }
+            .giving-invitation-actions { align-items: stretch; flex-direction: column; }
+            .giving-main-button, .giving-secondary-button { width: 100%; text-align: center; }
+        }
+    </style>
 </head>
 <body>
 
@@ -135,6 +319,14 @@
         Contact
     </a>
 
+    <!-- GIVING CALL TO ACTION -->
+    <a href="give.html"
+       class="nav-give-button"
+       aria-label="Give to Zona International Pentecostal Church">
+        <span aria-hidden="true">♡</span>
+        <span data-en="Give" data-sw="Toa Sadaka">Give</span>
+    </a>
+
     <!-- LANGUAGE SWITCH -->
     <div class="language-switch">
         <button class="language-btn active"
@@ -233,6 +425,16 @@
                     </span>
 
                     <span class="button-arrow">↗</span>
+                </a>
+
+                <a href="give.html"
+                   class="hero-button hero-button-giving">
+                    <span class="giving-button-icon" aria-hidden="true">♡</span>
+                    <span data-en="GIVE / SUPPORT THE MINISTRY"
+                          data-sw="TOA SADAKA / SAIDIA HUDUMA">
+                        GIVE / SUPPORT THE MINISTRY
+                    </span>
+                    <span class="button-arrow" aria-hidden="true">↗</span>
                 </a>
 
                 <a href="https://www.youtube.com/@apostlejuliusvictormhina"
@@ -1835,7 +2037,7 @@
                     </svg>
                 </a>
 
-                <!-- INSTAGRAM -->
+                <!-- INSTAGRAM 
                 <a href="https://www.instagram.com/YOUR-CHURCH-PAGE"
                    class="social-link instagram"
                    target="_blank"
@@ -1846,9 +2048,9 @@
                         <circle cx="12" cy="12" r="4"/>
                         <circle cx="18" cy="6" r="1" class="social-dot"/>
                     </svg>
-                </a>
+                </a>-->
 
-                <!-- X / TWITTER -->
+                <!-- X / TWITTER 
                 <a href="https://x.com/YOUR-CHURCH-PAGE"
                    class="social-link twitter"
                    target="_blank"
@@ -1857,7 +2059,7 @@
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-5-7.5L5.4 22H2.3l7.3-8.4L1.8 2h6.5l4.5 6.9L18.9 2zm-1.1 18h1.7L7.2 3.9H5.4L17.8 20z"/>
                     </svg>
-                </a>
+                </a>-->
 
                 <!-- TIKTOK -->
                 <a href="https://www.tiktok.com/@apst.julius.victor.mhina?_r=1&_t=ZS-9BqRFRfUAMO"
@@ -1882,7 +2084,7 @@
                     </svg>
                 </a>
 
-                <!-- TELEGRAM -->
+                <!-- TELEGRAM 
                 <a href="https://t.me/YOUR-CHURCH-CHANNEL"
                    class="social-link telegram"
                    target="_blank"
@@ -1891,7 +2093,7 @@
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M21.9 4.2 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.6l-4.9-1.5c-1.1-.3-1.1-1 .2-1.5L20.4 3c.9-.3 1.7.2 1.5 1.2z"/>
                     </svg>
-                </a>
+                </a>-->
 
             </div>
 
@@ -1920,6 +2122,61 @@
     </div>
 </section>
 
+
+<!-- ==========================================
+     GIVING & GENEROSITY CALL TO ACTION
+=========================================== -->
+<section class="giving-invitation-section" aria-labelledby="givingInvitationTitle">
+    <div class="container">
+        <div class="giving-invitation-card">
+            <div class="giving-invitation-content">
+                <span class="giving-invitation-kicker"
+                      data-en="PARTNER WITH THE VISION"
+                      data-sw="SHIRIKI KATIKA MAONO">
+                    PARTNER WITH THE VISION
+                </span>
+
+                <h2 id="givingInvitationTitle"
+                    data-en="Your Giving Helps Strengthen the Work of Ministry"
+                    data-sw="Utoaji Wako Unasaidia Kuimarisha Kazi ya Huduma">
+                    Your Giving Helps Strengthen the Work of Ministry
+                </h2>
+
+                <p data-en="Give willingly and cheerfully as an expression of worship, gratitude, love, and partnership in the work of God."
+                   data-sw="Toa kwa hiari na moyo wa furaha kama sehemu ya ibada, shukrani, upendo na ushirika katika kazi ya Mungu.">
+                    Give willingly and cheerfully as an expression of worship,
+                    gratitude, love, and partnership in the work of God.
+                </p>
+
+                <span class="giving-scripture">“GOD LOVES A CHEERFUL GIVER.” · 2 CORINTHIANS 9:7</span>
+
+                <div class="giving-invitation-actions">
+                    <a href="give.html" class="giving-main-button">
+                        <span aria-hidden="true">♡</span>
+                        <span data-en="GIVE ONLINE / VIEW GIVING OPTIONS"
+                              data-sw="TOA SADAKA / ANGALIA NJIA ZA UTOAJI">
+                            GIVE ONLINE / VIEW GIVING OPTIONS
+                        </span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+
+                    <a href="give.html" class="giving-secondary-button"
+                       data-en="Explore Ways to Give"
+                       data-sw="Angalia Aina za Sadaka">
+                        Explore Ways to Give
+                    </a>
+                </div>
+            </div>
+
+            <div class="giving-invitation-mark" aria-hidden="true">
+                <span>GIVE</span>
+                <strong>WITH</strong>
+                <span>JOY</span>
+                <small>2 CORINTHIANS 9:7</small>
+            </div>
+        </div>
+    </div>
+</section>
 
 </main>
 
@@ -1992,6 +2249,13 @@
                data-en="Contact"
                data-sw="Mawasiliano">
                 Contact
+            </a>
+
+            <a href="give.html"
+               class="footer-giving-link"
+               data-en="Give / Offerings"
+               data-sw="Toa Sadaka">
+                Give / Offerings
             </a>
 
         </div>
