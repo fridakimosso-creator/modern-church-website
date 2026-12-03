@@ -1,111 +1,214 @@
-// MOBILE NAVIGATION
+
+/* =========================================
+   ZONA INTERNATIONAL PENTECOSTAL CHURCH
+   WEBSITE INTERACTIONS
+========================================= */
+
+
+/* =========================================
+   1. MOBILE NAVIGATION
+========================================= */
+
 const menuToggle = document.getElementById("menuToggle");
 const navigation = document.getElementById("navigation");
+
+function closeMobileMenu() {
+    if (!menuToggle || !navigation) return;
+
+    navigation.classList.remove("open");
+
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation");
+    menuToggle.textContent = "☰";
+}
 
 if (menuToggle && navigation) {
 
     menuToggle.addEventListener("click", () => {
+
         const isOpen = navigation.classList.toggle("open");
 
         menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation" : "Open navigation"
+        );
+
         menuToggle.textContent = isOpen ? "✕" : "☰";
+
     });
 
+}
+
+
 /* =========================================
-   DROPDOWN NAVIGATION
+   2. DROPDOWN NAVIGATION
 ========================================= */
 
 const dropdowns = document.querySelectorAll(".nav-dropdown");
+
+function closeAllDropdowns() {
+
+    dropdowns.forEach((dropdown) => {
+
+        dropdown.classList.remove("open");
+
+        const toggle = dropdown.querySelector(".dropdown-toggle");
+
+        if (toggle) {
+            toggle.setAttribute("aria-expanded", "false");
+        }
+
+    });
+
+}
 
 dropdowns.forEach((dropdown) => {
 
     const toggle = dropdown.querySelector(".dropdown-toggle");
 
-    toggle.addEventListener("click", () => {
+    if (!toggle) return;
+
+    toggle.addEventListener("click", (event) => {
+
+        event.stopPropagation();
 
         const isOpen = dropdown.classList.contains("open");
 
-        // Close other dropdowns
-        dropdowns.forEach((otherDropdown) => {
-            otherDropdown.classList.remove("open");
+        closeAllDropdowns();
 
-            otherDropdown
-                .querySelector(".dropdown-toggle")
-                .setAttribute("aria-expanded", "false");
-        });
-
-        // Toggle the selected dropdown
         if (!isOpen) {
+
             dropdown.classList.add("open");
             toggle.setAttribute("aria-expanded", "true");
+
         }
 
     });
 
 });
 
-// Close dropdowns when a submenu link is selected
-document.querySelectorAll(".dropdown-menu a").forEach((link) => {
+
+/* CLOSE DROPDOWNS WHEN CLICKING OUTSIDE */
+
+document.addEventListener("click", (event) => {
+
+    if (!event.target.closest(".nav-dropdown")) {
+        closeAllDropdowns();
+    }
+
+});
+
+
+/* CLOSE DROPDOWNS AND MENU WITH ESCAPE */
+
+document.addEventListener("keydown", (event) => {
+
+    if (event.key === "Escape") {
+
+        closeAllDropdowns();
+        closeMobileMenu();
+
+    }
+
+});
+
+
+/* CLOSE MENU AFTER SELECTING A LINK */
+
+document.querySelectorAll(".navigation a").forEach((link) => {
 
     link.addEventListener("click", () => {
 
-        dropdowns.forEach((dropdown) => {
-            dropdown.classList.remove("open");
-
-            dropdown
-                .querySelector(".dropdown-toggle")
-                .setAttribute("aria-expanded", "false");
-        });
+        closeAllDropdowns();
+        closeMobileMenu();
 
     });
 
 });
 
-    // CLOSE MENU AFTER SELECTING A LINK
-    document.querySelectorAll(".navigation a").forEach((link) => {
-        link.addEventListener("click", () => {
-            navigation.classList.remove("open");
 
-            menuToggle.setAttribute("aria-expanded", "false");
-            menuToggle.textContent = "☰";
-        });
-    });
-}
-// LANGUAGE SWITCHING
+/* =========================================
+   3. LANGUAGE SWITCHING
+========================================= */
+
 const languageButtons = document.querySelectorAll(".language-btn");
 
 function changeLanguage(language) {
-    // Change the document language
+
+    if (!["en", "sw"].includes(language)) {
+        language = "en";
+    }
+
+    // Update document language
     document.documentElement.lang = language;
 
-    // Update all elements with translation attributes
+    // Update translated elements
     document.querySelectorAll("[data-en][data-sw]").forEach((element) => {
-        element.textContent = element.getAttribute(`data-${language}`);
+
+        const translation = element.getAttribute(`data-${language}`);
+
+        if (translation !== null) {
+            element.textContent = translation;
+        }
+
     });
 
-    // Update the active language button
+    // Update language buttons
     languageButtons.forEach((button) => {
-        button.classList.toggle(
-            "active",
-            button.dataset.language === language
-        );
+
+        const isActive = button.dataset.language === language;
+
+        button.classList.toggle("active", isActive);
+
+        if (isActive) {
+            button.setAttribute("aria-pressed", "true");
+        } else {
+            button.setAttribute("aria-pressed", "false");
+        }
+
     });
 
-    // Save the selected language in the browser
-    localStorage.setItem("zona-language", language);
+    // Save selected language
+    try {
+        localStorage.setItem("zona-language", language);
+    } catch (error) {
+        console.warn("Language preference could not be saved.");
+    }
+
 }
 
-// Listen for language button clicks
+
+// Language button events
 languageButtons.forEach((button) => {
+
     button.addEventListener("click", () => {
+
         changeLanguage(button.dataset.language);
+
     });
+
 });
 
-// Restore previously selected language
-const savedLanguage = localStorage.getItem("zona-language") || "en";
+
+// Restore saved language
+let savedLanguage = "en";
+
+try {
+    savedLanguage = localStorage.getItem("zona-language") || "en";
+} catch (error) {
+    console.warn("Saved language could not be accessed.");
+}
+
 changeLanguage(savedLanguage);
 
-// AUTOMATIC FOOTER YEAR
-document.getElementById("currentYear").textContent =
-    new Date().getFullYear();
+
+/* =========================================
+   4. AUTOMATIC FOOTER YEAR
+========================================= */
+
+const currentYear = document.getElementById("currentYear");
+
+if (currentYear) {
+    currentYear.textContent = new Date().getFullYear();
+}
